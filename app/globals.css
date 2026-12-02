@@ -1,0 +1,101 @@
+@import "tailwindcss";
+
+@theme {
+  --color-white: #FFFFFF;
+  --color-black: #1A1A1A;
+  --color-gold: #C9A961;
+  --color-gold-light: #E8D4A0;
+  --color-gold-dark: #A88840;
+
+  --color-gray-50:  #FAFAFA;
+  --color-gray-100: #F8F8F8;
+  --color-gray-200: #F0F0F0;
+  --color-gray-300: #E5E5E5;
+  --color-gray-400: #D4D4D4;
+  --color-gray-500: #999999;
+  --color-gray-600: #666666;
+  --color-gray-700: #2C2C2C;
+  --color-gray-800: #1F1F1F;
+  --color-gray-900: #1A1A1A;
+
+  --font-family-montserrat: 'Montserrat', sans-serif;
+  --font-family-inter: 'Inter', sans-serif;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #FFFFFF;
+  color: #2C2C2C;
+  font-family: 'Inter', sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Montserrat', sans-serif;
+  color: #1A1A1A;
+  line-height: 1.2;
+}
+
+a { text-decoration: none; color: inherit; }
+img { max-width: 100%; display: block; }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: #F8F8F8; }
+::-webkit-scrollbar-thumb { background: #C9A961; border-radius: 2px; }
+
+/* Утилиты для шрифтов (Tailwind v4 — указываем как глобальные классы) */
+.font-heading { font-family: 'Montserrat', sans-serif; }
+.font-body    { font-family: 'Inter', sans-serif; }
+
+/* Анимации */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position:  200% center; }
+}
+
+.anim-fade-up  { animation: fadeInUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.anim-fade-in  { animation: fadeIn  0.9s ease both; }
+.anim-delay-1  { animation-delay: 0.1s; }
+.anim-delay-2  { animation-delay: 0.2s; }
+.anim-delay-3  { animation-delay: 0.35s; }
+.anim-delay-4  { animation-delay: 0.5s; }
+
+/* Золотая линия-разделитель */
+.gold-line {
+  display: block;
+  width: 48px;
+  height: 2px;
+  background: #C9A961;
+  margin-bottom: 1.5rem;
+}
+
+/* Hover для карточек */
+.card-hover {
+  transition: box-shadow 0.3s ease, border-color 0.3s ease, transform 0.3s ease;
+}
+.card-hover:hover {
+  border-color: #C9A961;
+  box-shadow: 0 8px 32px rgba(201, 169, 97, 0.12);
+  transform: translateY(-2px);
+}
